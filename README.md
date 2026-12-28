@@ -1,62 +1,130 @@
-# InkSpace – Blog Platform with Comments
+# ✍️ InkSpace – Blog Platform
 
-A responsive full-stack blogging platform built with **Python Flask, SQLite, HTML, CSS and JavaScript**.
+A modern and user-friendly blog platform where users can create, publish, edit, and share their thoughts. InkSpace provides a simple space for writers and readers to connect through blogs and comments.
 
-## Features
-- User registration, login and logout
-- Secure password hashing
-- Create, edit and delete your own blog posts
-- Public blog feed and individual post pages
-- Comment section for signed-in users
-- Ownership checks to prevent editing/deleting another user's posts
-- RESTful JSON API for posts and comments
-- SQLite database integration; tables are created automatically
-- Responsive UI
+## 🌟 Project Overview
 
-## Run locally
+InkSpace is a full-stack web application developed using Python Flask and SQLite. It allows users to register, log in, publish blog posts, manage their own content, and interact with other users through comments.
 
-1. Install Python 3.10 or newer.
-2. Open a terminal in the project folder.
-3. Create and activate a virtual environment (optional but recommended):
+## 🚀 Features
 
-   ```bash
-   python -m venv venv
-   # Windows PowerShell:
-   .\venv\Scripts\Activate.ps1
-   # macOS/Linux:
-   source venv/bin/activate
-   ```
+- **User Registration:** Create a new account securely.
+- **User Login & Logout:** Authentication system with password hashing.
+- **Create Blog Posts:** Write and publish blog articles.
+- **Edit Posts:** Update previously published posts.
+- **Delete Posts:** Remove your own blog posts.
+- **View Blogs:** Browse published blog posts.
+- **Comment System:** Logged-in users can comment on blog posts.
+- **Post Ownership:** Only the post author can edit or delete their content.
+- **REST API:** API endpoints for managing posts and comments.
+- **Responsive Design:** User-friendly interface for different screen sizes.
 
-4. Install dependencies:
+## 🛠️ Technologies Used
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+| Technology | Purpose |
+|---|---|
+| Python | Backend Programming |
+| Flask | Web Framework |
+| SQLite | Database |
+| HTML5 | Page Structure |
+| CSS3 | Styling |
+| Werkzeug | Password Hashing |
 
-5. Start the application:
+## 📂 Project Structure
 
-   ```bash
-   python app.py
-   ```
+```text
+InkSpace_Blog_Platform/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── Procfile
+├── runtime.txt
+│
+├── instance/
+│   └── blog.db
+│
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── post_form.html
+│   ├── post_detail.html
+│   └── error.html
+│
+└── static/
+    └── css/
+        └── style.css
+```
 
-6. Open `http://127.0.0.1:5000`.
+## ⚙️ Installation & Setup
 
-## REST API
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/vinsikaboopathi/InkSpace-Blog-Platform.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd InkSpace-Blog-Platform
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the Environment
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 5. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 6. Run the Application
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+## 🔗 REST API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/posts` | List all posts |
-| POST | `/api/posts` | Create a post (login required; JSON body: `title`, `content`) |
-| GET | `/api/posts/<id>` | Get one post and its comments |
-| PUT | `/api/posts/<id>` | Update your own post (login required) |
-| DELETE | `/api/posts/<id>` | Delete your own post (login required) |
-| POST | `/api/posts/<id>/comments` | Add a comment (login required; JSON body: `content`) |
+| GET | `/api/posts` | Get all posts |
+| POST | `/api/posts` | Create a post |
+| GET | `/api/posts/<id>` | Get a specific post |
+| PUT | `/api/posts/<id>` | Update a post |
+| DELETE | `/api/posts/<id>` | Delete a post |
+| POST | `/api/posts/<id>/comments` | Add a comment |
 
-The API uses the same browser session authentication as the web interface.
+## 🎯 Project Objective
 
-## Deployment notes
+The main objective of InkSpace is to provide a simple blogging environment where users can express their ideas, share knowledge, and interact with other writers through an easy-to-use web platform.
 
-- Set `SECRET_KEY` to a long random value in your hosting provider's environment variables.
-- Set `DATABASE_PATH` to a persistent disk path if deploying to a host with ephemeral filesystems.
-- The default SQLite database is stored in `instance/blog.db`.
-- For production use with multiple application instances, use a managed database such as PostgreSQL.
+## 👩‍💻 Developer
+
+**Vinsika S B**
+
+GitHub: [@vinsikaboopathi](https://github.com/vinsikaboopathi)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
