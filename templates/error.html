@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · InkSpace{% endblock %}
+{% block content %}<div class="empty-state"><h1>{{ code }}</h1><h3>{{ message }}</h3><a class="button" href="{{ url_for('index') }}">Back home</a></div>{% endblock %}

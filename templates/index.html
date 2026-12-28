@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Explore · InkSpace{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">THOUGHTS. STORIES. COMMUNITY.</p>
+  <h1>Ideas deserve<br><span>a place to live.</span></h1>
+  <p class="hero-copy">Discover stories, share what you know, and join the conversation.</p>
+  {% if current_user %}<a class="button" href="{{ url_for('create_post') }}">Create your first story</a>
+  {% else %}<a class="button" href="{{ url_for('register') }}">Start writing</a>{% endif %}
+</section>
+<section class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Latest stories</h2></div></section>
+{% if posts %}
+<div class="post-grid">
+  {% for post in posts %}
+  <article class="post-card">
+    <div class="post-meta"><span>BY {{ post.username|upper }}</span><span>{{ post.created_at[:10] }}</span></div>
+    <h3><a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a></h3>
+    <p>{{ post.content[:180] }}{% if post.content|length > 180 %}…{% endif %}</p>
+    <div class="card-bottom"><a href="{{ url_for('post_detail', post_id=post.id) }}">Read story →</a><span>💬 {{ post.comment_count }}</span></div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">✍️</div><h3>No stories yet</h3><p>Be the first to share an idea with the community.</p></div>
+{% endif %}
+{% endblock %}

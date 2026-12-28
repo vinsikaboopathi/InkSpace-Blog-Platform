@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Join · InkSpace{% endblock %}
+{% block content %}
+<div class="form-wrap"><p class="eyebrow">YOUR STORY STARTS HERE</p><h1>Create your account</h1><p class="muted">Join the community and publish your first post.</p>
+<form method="POST" class="form-card">
+  <label>Username<input name="username" required maxlength="40" autocomplete="username"></label>
+  <label>Email<input type="email" name="email" required autocomplete="email"></label>
+  <label>Password <small>(minimum 6 characters)</small><input type="password" name="password" required minlength="6" autocomplete="new-password"></label>
+  <button class="button full" type="submit">Create account</button>
+</form><p class="form-foot">Already registered? <a href="{{ url_for('login') }}">Login</a></p></div>
+{% endblock %}

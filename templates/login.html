@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Login · InkSpace{% endblock %}
+{% block content %}
+<div class="form-wrap"><p class="eyebrow">WELCOME BACK</p><h1>Sign in to InkSpace</h1><p class="muted">Continue sharing and discovering stories.</p>
+<form method="POST" class="form-card">
+  <label>Username or email<input name="identity" required autocomplete="username"></label>
+  <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+  <button class="button full" type="submit">Login</button>
+</form><p class="form-foot">New here? <a href="{{ url_for('register') }}">Create an account</a></p></div>
+{% endblock %}
